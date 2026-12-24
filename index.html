@@ -54,9 +54,11 @@ h1 span{display:block;font-size:13.5cqw;line-height:1}
 .drag #hand{visibility:hidden}
 #status{position:absolute;z-index:3;left:0;right:0;margin:0;text-align:center;font-size:19px;pointer-events:none}
 #status b{color:#f39a78;font-weight:500;display:inline-block;width:1.3em}
-#bar{position:absolute;z-index:4;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:10px;opacity:0;visibility:hidden}
+#bar{position:absolute;z-index:4;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:12px;padding:0 20px;opacity:0;visibility:hidden}
 .open #bar{opacity:1;visibility:visible;transition:opacity .4s 1.6s}
 .btn{min-height:44px;padding:0 16px;background:var(--cream);color:var(--ink);font-weight:600;font-size:16px;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+#bar .btn,#nav .btn{min-height:62px;font-size:21px;padding:0 10px;flex:1 1 0;max-width:230px;touch-action:manipulation}
+#tour{flex-grow:1.5!important;background:var(--terra);color:#2b120a}
 .btn:active{background:#f0dcb8}
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 </style>
@@ -76,7 +78,7 @@ h1 span{display:block;font-size:13.5cqw;line-height:1}
 <canvas id="fx" aria-hidden="true"></canvas>
 </main>
 <style>
-#zoom{position:fixed;inset:0;z-index:6;border:0;padding:16px;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0d2a23f2;color:var(--cream);display:none;place-content:center;justify-items:center;gap:14px}
+#zoom{position:fixed;inset:0;z-index:6;border:0;padding:16px 0 96px;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0d2a23f2;color:var(--cream);display:none;place-content:center;justify-items:center;gap:14px}
 #zoom[open]{display:grid}
 #zoom::backdrop{background:none}
 #big{width:min(94vw,calc((100dvh - 210px)*1.333),820px);aspect-ratio:64/48;cursor:pointer;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
@@ -84,7 +86,7 @@ h1 span{display:block;font-size:13.5cqw;line-height:1}
 @keyframes pop{from{transform:scale(.4)}}
 #cap{text-align:center;min-height:32px}
 #cap h2{margin:0;text-wrap:balance;font-size:27px;line-height:1.1;font-weight:700}
-#nav{display:flex;gap:10px}
+#nav{position:absolute;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:12px;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <dialog id="zoom" aria-labelledby="ct"><button id="big" aria-label="Send some hearts"><canvas width="64" height="48"></canvas></button><div id="cap"><h2 id="ct"></h2></div><div id="nav"><button class="btn" id="prev">Back</button><button class="btn" id="done">Card</button><button class="btn" id="next">Next</button></div></dialog>
@@ -104,10 +106,10 @@ const heart=['.a.a.','aaaaa','aaaaa','.aaa.','..a..'],note=['.aa','.a.','.a.','a
 const FONT={O:['aaa','a.a','a.a','a.a','aaa'],P:['aaa','a.a','aaa','a..','a..'],E:['aaa','a..','aa.','a..','aaa'],R:['aa.','a.a','aa.','a.a','a.a'],A:['aaa','a.a','aaa','a.a','a.a']};
 
 /* ---------- the two of us ---------- */
-const HM=['..hhhhh..','.hhhhhhh.','hhhhhhhhh','hhhssshhh','hsssssssh','sskssskss','sskssskss','spwssswps','.sswwwss.','..sssss..'];
+const HM=['..hHHhh..','.hHhhHHh.','hHhhHhhhh','hhhssshhh','hsssssssh','sskssskss','sskssskss','spwssswps','.sswwwss.','..sssss..'];
 const HW=['..hhhhh..','.hhhhhhh.','hhhhhhhhh','hhhhsshhh','hhssssshh','hsksssksh','hsksssksh','hpwssswph','hsswwwssh','hhssssshh'];
 const HB=['..hhhhh..','.hhhhhhh.','hhhhhhhhh','hhhhhhhhh','hhhHhhhhh','hhhHhhHhh','hhhHhhHhh','hhhHhhHhh','hhhHhhHhh','hhhHhhHhh'];
-const PM={h:'#8a5a34',s:'#f2bd97',k:'#2478d4',p:'#e88f77',w:'#fff'},PW={h:'#94602f',H:'#c98f4e',s:'#f8cfb0',k:'#70391a',p:'#ee9a8a',w:'#fff'};
+const PM={h:'#ab8145',H:'#cfa960',s:'#f2bd97',k:'#2478d4',p:'#e88f77',w:'#fff'},PW={h:'#94602f',H:'#c98f4e',s:'#f8cfb0',k:'#70391a',p:'#ee9a8a',w:'#fff'};
 function person(x,y,w,o,bob=0){
  const p=w?PW:PM,b=y+10;
  r(x+2,b+7,2,4,o.leg);r(x+5,b+7,2,4,o.leg);r(x+1,b+10,3,1,o.shoe);r(x+5,b+10,3,1,o.shoe);
@@ -251,22 +253,22 @@ const tiles=KEYS.map((k,i)=>{const b=document.createElement('button');b.classNam
 
 /* ---------- layout ---------- */
 let VW,VH,bgc=$('bg').getContext('2d'),U=4,fxc=$('fx').getContext('2d'),bgs;
-function layout(){VW=stage.clientWidth;VH=stage.clientHeight;const tall=VW/VH<.95,h=VH-54;
+function layout(){VW=stage.clientWidth;VH=stage.clientHeight;const tall=VW/VH<.95,h=VH-(tall?96:88);
  const dpr=devicePixelRatio||1,snap=(w,n)=>Math.max(1,F(w*dpr/n))*n/dpr;const mw=snap(Math.min(VW*(tall?.9:.36),tall?h*.62:h*.72,560),114),mh=mw*66/114;
- const cx=VW/2,cy=h/2+4;Object.assign(card.style,{width:mw+'px',height:mh+'px',left:cx-mw/2+'px',top:cy-mh/2+'px'});
+ let tw,cy=h/2+4,y1;if(tall){tw=snap(Math.min(VW*.47,(h-mh-30)/3.02/.75),64);const t=tw*.75;y1=Math.max(0,h-mh-30-t*3.02)*.3+t/2+2;cy=y1+t*.8+16+mh/2}
+ const cx=VW/2;Object.assign(card.style,{width:mw+'px',height:mh+'px',left:cx-mw/2+'px',top:cy-mh/2+'px'});
  
  const ew=snap(Math.min(VW*.9,VH*.66,520),114),eh=ew*80/114,ec=VH*.47,drop=VH*.15,et=ec+drop-eh/2,ls=ew*.88/mw;
  for(const q of[$('eback'),$('eflap'),$('epock'),$('cover')])Object.assign(q.style,{width:ew+'px',height:eh+'px',left:cx-ew/2+'px',top:ec-eh/2+'px'});
  const ss=(k,v)=>stage.style.setProperty(k,v);ss('--drop',drop+'px');ss('--ls',ls);ss('--ly',ec+eh*.06-cy+'px');ss('--ry',et-mh*ls*.12-cy+'px');
- const side=(h-mh)/2;let tw,pos;
- if(tall){tw=Math.min(VW*.47,side/1.72/.75);tw=snap(tw,64);const th=tw*.75,dx=Math.min(VW*.25,tw*.56);
-  const y1=cy-mh/2-side+th/2+2,y2=cy-mh/2-16-th/2,y3=cy+mh/2+6+th/2,y4=cy+mh/2+side-th/2;
-  pos=[[-dx,y1+th*.06],[dx,y2],[0,y3],[-dx,y4],[dx,y4]]}
+ const side=(h-mh)/2;let pos;
+ if(tall){const th=tw*.75,dx=Math.min(VW*.25,tw*.56),y3=cy+mh/2+6+th/2;
+  pos=[[-dx,y1],[dx,y1+th*.26],[0,y3],[-dx,y3+th*.72],[dx,y3+th*.72]]}
  else{tw=Math.min(VW*.3,(side-22)/.75);tw=snap(tw,64);const th=tw*.75,dx=Math.min(VW/2-tw/2-10,tw*1.1),a=cy-mh/2-18-th/2,b=cy+mh/2+10+th/2;
   pos=[[-dx*.7,a],[dx*.7,a],[-dx,b],[0,b],[dx,b]]}
  status.style.top=ec+eh/2+22+'px';const fs=Math.min(1,ew*.4/tw),fan=Math.min(VW*.42,ew*.62);const th=tw*.75;tiles.forEach((b,i)=>{b.style.width=tw+'px';b.style.height=th+'px';const s=b.style;s.setProperty('--hx',cx-tw/2+'px');s.setProperty('--hy',ec+drop+eh*.2-th/2+'px');const o=i-2;s.setProperty('--fx',cx+o/2*(fan-tw*fs*.32)-tw/2+'px');s.setProperty('--fy',Math.max(th*fs*.5,et-mh*ls*.62-th*fs*.42)+Math.abs(o)**1.6*th*fs*.3-th/2+'px');s.setProperty('--fr',o*9+'deg');s.setProperty('--fs',fs);s.setProperty('--x',cx+pos[i][0]-tw/2+'px');s.setProperty('--y',pos[i][1]-th/2+'px');s.setProperty('--r',[-3,3,0,3,-3][i]*(tall?1:.8)+'deg');s.zIndex=pos[i][0]?2:3});
  U=Math.max(3,Math.round(Math.min(VW,VH)/130));for(const c of[$('bg'),$('fx')]){c.width=Math.ceil(VW/U);c.height=Math.ceil(VH/U);c.style.width=c.width*U+'px';c.style.height=c.height*U+'px'}
- $('big').style.width=snap(Math.min(VW*.96,(VH-170)*4/3,820),64)+'px';
+ $('big').style.width=snap(Math.min(VW*.96,(VH-210)*4/3,820),64)+'px';
  paintBg()}
 /* winter night backdrop, drawn once */
 function paintBg(){const w=$('bg').width,h=$('bg').height;bgs=document.createElement('canvas');bgs.width=w;bgs.height=h;g=bgs.getContext('2d');
